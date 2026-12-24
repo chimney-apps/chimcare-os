@@ -2,7 +2,7 @@
 
 2026-11-24. Timestamps are minutes:seconds from the start of the recording. The transcript is automatic and unedited, in the original mix of English and Hebrew.
 
-> Several people spoke from the same room, so the automatic speaker labels are approximate. Lines labelled "Mendy Landa" also include other speakers. "Speaker 3" and "Speaker 4" were not identified.
+> The automatic speaker labels are unreliable. Ben's label also covers Tomi, "Speaker 3" and "Speaker 4" are mostly Liza early on and Mendy from about 40:00, and "Mendy Landa" also includes other speakers.
 
 **Mendy Landa** `02:03`
 שלום, שומעים אותי?

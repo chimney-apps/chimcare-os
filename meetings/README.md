@@ -5,7 +5,7 @@ Discovery and requirements meetings for Chimcare OS, the replacement for Workiz.
 | Date | Meeting | Attendees | |
 | --- | --- | --- | --- |
 | 2026-11-19 | [Workiz replacement: first discovery call](2026-11-19-workiz-replacement-kickoff/README.md) | Eli Perez, Mendy Landa, Shlomi | [transcript](2026-11-19-workiz-replacement-kickoff/transcript.md) |
-| 2026-11-24 | [Workiz replacement: office team walkthrough](2026-11-24-office-team-walkthrough/README.md) | Eli Perez, Ben and other members of the Chimcare office team, Mendy Landa, Shlomi | [transcript](2026-11-24-office-team-walkthrough/transcript.md) |
+| 2026-11-24 | [Workiz replacement: office team walkthrough](2026-11-24-office-team-walkthrough/README.md) | Eli Perez, Ben, Tomi, Liza, Inbal, Mendy Landa, Shlomi | [transcript](2026-11-24-office-team-walkthrough/transcript.md) |
 | 2026-12-16 | [Workiz replacement: marketing and attribution](2026-12-16-marketing/README.md) | Dalton, Eli Perez, Mendy Landa, Shlomi | [transcript](2026-12-16-marketing/transcript.md) |
 | 2026-12-20 | [Workiz replacement: technicians and the mobile app](2026-12-20-technicians-mobile-app/README.md) | Omry David, Tomer Batz, Mendy Landa | [transcript](2026-12-20-technicians-mobile-app/transcript.md) |
 
