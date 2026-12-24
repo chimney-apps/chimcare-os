@@ -5,7 +5,7 @@
 - **Attendees:** Omry David (technician); Tomer Batz (technician); Mendy Landa (ZL Tech Solutions)
 - **Source:** Wispr Flow meeting recorder (automatic transcript, summary and speaker labels).
 
-[Full transcript](transcript.md)
+[Full transcript](transcript.md) · [Audio recording](recording.ogg)
 
 ## Summary
 

@@ -1,6 +1,6 @@
 # Meetings
 
-Discovery and requirements meetings for Chimcare OS, the replacement for Workiz. Each folder holds a summary (README.md) and the full transcript (transcript.md).
+Discovery and requirements meetings for Chimcare OS, the replacement for Workiz. Each folder holds a summary (README.md), the full transcript (transcript.md) and the audio recording (recording.ogg, stored with Git LFS; run `git lfs install` before cloning to get the audio).
 
 | Date | Meeting | Attendees | |
 | --- | --- | --- | --- |

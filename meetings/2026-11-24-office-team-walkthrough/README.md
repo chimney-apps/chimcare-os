@@ -7,7 +7,7 @@
 
 > Several people spoke from the same room, so the automatic speaker labels are approximate. Lines labelled "Mendy Landa" also include other speakers. "Speaker 3" and "Speaker 4" were not identified.
 
-[Full transcript](transcript.md)
+[Full transcript](transcript.md) · [Audio recording](recording.ogg)
 
 ## Summary
 

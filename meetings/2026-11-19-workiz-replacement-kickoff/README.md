@@ -5,7 +5,7 @@
 - **Attendees:** Eli Perez (owner, Chimcare LLC); Mendy Landa (ZL Tech Solutions); Shlomi (ZL Tech Solutions)
 - **Source:** Video recording, transcribed with ElevenLabs Scribe (speaker diarization). Speakers were matched to names by hand.
 
-[Full transcript](transcript.md)
+[Full transcript](transcript.md) · [Audio recording](recording.ogg)
 
 ## Summary
 

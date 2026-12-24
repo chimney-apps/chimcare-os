@@ -5,7 +5,7 @@
 - **Attendees:** Dalton (development and marketing, Chimcare); Eli Perez (owner); Mendy Landa (ZL Tech Solutions); Shlomi (ZL Tech Solutions)
 - **Source:** Wispr Flow meeting recorder (automatic transcript, summary and speaker labels).
 
-[Full transcript](transcript.md)
+[Full transcript](transcript.md) · [Audio recording](recording.ogg)
 
 ## Summary
 
