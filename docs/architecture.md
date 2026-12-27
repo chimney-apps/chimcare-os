@@ -20,6 +20,7 @@ Decisions recorded: December 24, 2026.
 | Infrastructure as code | Alchemy v2 (no Wrangler; the `cf` CLI only where a CLI is needed) |
 | Backend language and framework | TypeScript with Effect (latest version; release candidates are acceptable) |
 | API | One `effect/http-api` contract: handlers, OpenAPI document, typed client, MCP tools |
+| API docs | Scalar API Reference (open source), served from the OpenAPI document |
 | Schemas | Effect Schema everywhere (no Zod) |
 | Database access | Drizzle with its Effect binding (`drizzle-orm/effect-postgres`) |
 | Background work | Runmill: jobs, schedules, and durable workflows |
@@ -70,6 +71,11 @@ or change another organization's data. It is a second lock. If a query ever
 forgets to filter by `org_id`, Postgres refuses it. That query could be a
 generated MCP tool, a report, an AI feature or a background job.
 
+> **Do not rely on RLS.** We use it now, but we may drop it later, for
+> example if its cost turns out not to be worth it. **Every query must filter
+> by `org_id` on its own**, exactly as if RLS did not exist. RLS only catches
+> mistakes. Removing it should never change what any query returns.
+
 How it works:
 
 - Each table with an `org_id` has one policy:
@@ -108,9 +114,7 @@ statuses).
   the TypeID format. Sortable IDs keep Postgres indexes efficient.
 - Clients can create IDs themselves. The mobile app needs this to create
   records while offline.
-- Not decided: store the full tagged string as `text`, or store a native
-  `uuid` and add the prefix at the API boundary. `text` is simpler; `uuid` is
-  smaller.
+- Store the full tagged string as `text`.
 
 ### Authorization: everything is a permission
 
@@ -187,8 +191,12 @@ candidates are acceptable when they are needed.
 - Annotations such as `Title`, `Description`, `Summary`, `Identifier`,
   `Deprecated` and `Exclude` control how it reads. `Exclude` hides internal
   endpoints.
-- It is served at `/openapi.json`. Effect's Scalar or Swagger module can serve
-  a docs page.
+- It is served at `/openapi.json`.
+- **The API docs page uses Scalar's open-source API Reference** (MIT
+  license). Effect's built-in `HttpApiScalar` module serves it at `/api/docs`
+  and renders the same OpenAPI document, so the docs always match the API.
+  We host it ourselves and use only the open-source part, with no Scalar
+  account or paid features.
 - The generated `openapi.json` is checked into the repository, and CI fails if
   it is out of date. Every API change then shows up as a diff in review.
 - Note: the `OpenApi` module is marked unstable in Effect 4, so its API may
@@ -238,6 +246,9 @@ candidates are acceptable when they are needed.
   replayed.
 - Task payloads use Effect Schema, which Runmill accepts as Standard Schema.
 - Runmill is pre-release. It is our own project, so we fix what we run into.
+- Any issues / suggestions that we encounter as we go should be posted as an issue to
+  the runmill repo, it is maintained by us and usually the bug/feat will be 
+  fixed/implemented quickly. 
 
 ### Infrastructure: Alchemy v2
 
@@ -266,11 +277,26 @@ candidates are acceptable when they are needed.
 - The API Worker serves its static files at `os.chimcare.com`. Sharing one
   domain with the API and auth keeps Better Auth's cookies simple.
 
+### UI components
+
+- If `@mendylanda/ui` has a component you need, use it.
+- For sheets, use `@mendylanda/sheet-silk` (read its README after
+  installing). Don't use `@mendylanda/ui/sheet`.
+- For any other component Silk (`@silk-hq/components`) has, use Silk before
+  anything else.
+- We hold a commercial Silk license. Pass `license="commercial"` wherever
+  Silk asks for one.
+- Install from GitHub Packages: commit an `.npmrc` containing only
+  `@mendylanda:registry=https://npm.pkg.github.com`, and in CI write the
+  `GH_PACKAGES_TOKEN` secret to `~/.npmrc` before installing.
+
 ### Mobile app (technicians)
 
 - Expo, with EAS for store builds and over-the-air updates.
 - A development build, not Expo Go, because Tap to Pay, background location
-  and other native modules need it.
+  and other native modules need it. we may use a different arch, to be 
+  decided when building the mobile app, see
+  https://github.com/pingdotgg/t3code/tree/main/apps/mobile-nitro
 
 ### Client data layer and offline: TanStack DB everywhere
 
@@ -290,6 +316,7 @@ candidates are acceptable when they are needed.
 - **Photos.** Photos upload through a separate queue, directly to storage.
 - **Scope.** Offline covers a technician's working set, not the whole
   database: today's and upcoming jobs, inspections, estimates and photos.
+  Offline is best effort, and should never be at the expense of normal use.
 - **Payments need a connection** and cannot be taken offline. That is a limit
   of card processing, not of our code.
 - **Status.** TanStack DB is at its 1.0 release candidate. We start on the
@@ -369,7 +396,7 @@ candidates are acceptable when they are needed.
 - All AI calls go through **Cloudflare AI Gateway**. It gives us logging,
   caching, rate limits, fallbacks and one place to manage providers.
 - We choose the **best price and performance model for each task**. That may
-  be a model from any vendor, and different tasks may use different models.
+  be a model from any vendor, and different tasks may use different models if needed.
 - In code, AI calls use `effect/ai` against the gateway's OpenAI-compatible
   endpoint. The model is chosen in configuration, not in code.
 - Planned uses include:
@@ -435,6 +462,7 @@ chimcare-os/
 ├── apps/
 │   ├── api/            # One Worker serving os.chimcare.com:
 │   │                   #   /api/*        Effect HTTP API handlers
+│   │                   #   /api/docs     API docs (Scalar, open source)
 │   │                   #   /api/auth/*   Better Auth
 │   │                   #   /mcp          MCP (generated tools bridge)
 │   │                   #   /webhooks/*   Telnyx, AirCall, Formspree, payments
@@ -458,14 +486,12 @@ chimcare-os/
 ├── docs/               # This document and later decision records
 ├── brand/              # Logo, app icon, favicon
 ├── meetings/           # Discovery meeting summaries, transcripts, recordings
+├── .repos/             # a similar setup to this: https://github.com/pingdotgg/t3code/tree/main/.repos 
+│                           with alchemy and effect for agent to check as needed.
 └── turbo.json, package.json (Bun workspaces), shared tsconfig
 ```
 
 Notes on the layout:
-
-- **One Worker to start.** The web app, the API and auth share one domain.
-  Background jobs can move to their own Worker later if they need separate
-  deploys.
 - **No Cloudflare code in the client packages.** `contract`, `domain`,
   `permissions` and `collections` do not depend on Cloudflare, so the web and
   mobile apps can import them without pulling in server code.
