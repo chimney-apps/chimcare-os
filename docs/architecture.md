@@ -28,7 +28,8 @@ Decisions recorded: December 24, 2026.
 | Authorization | Permission-based, with dynamic roles |
 | Org separation | `org_id` on every row, with Postgres row-level security as a second lock |
 | IDs | Tagged IDs, such as `org_…` and `job_…` |
-| Web app | React SPA: Vite, TanStack Router, TanStack DB, shadcn/ui |
+| Web app | React SPA: Vite, TanStack Router, TanStack DB |
+| UI components | `@mendylanda/ui`, `@mendylanda/sheet-silk` and Silk first; shadcn/ui (Base UI variant) for the rest |
 | Mobile app | Expo (React Native) with EAS builds |
 | Client data layer | TanStack DB on web and mobile, with offline writes on mobile |
 | Monorepo | Bun workspaces with Turborepo |
@@ -272,7 +273,7 @@ candidates are acceptable when they are needed.
   - Vite;
   - TanStack Router;
   - TanStack DB for data;
-  - shadcn/ui.
+  - the UI component libraries listed under [UI components](#ui-components).
 - It is a signed-in tool, so server-side rendering adds little.
 - The API Worker serves its static files at `os.chimcare.com`. Sharing one
   domain with the API and auth keeps Better Auth's cookies simple.
@@ -286,6 +287,8 @@ candidates are acceptable when they are needed.
   anything else.
 - We hold a commercial Silk license. Pass `license="commercial"` wherever
   Silk asks for one.
+- For everything those libraries don't cover, which is a lot, use shadcn/ui
+  (the Base UI variant).
 - Install from GitHub Packages: commit an `.npmrc` containing only
   `@mendylanda:registry=https://npm.pkg.github.com`, and in CI write the
   `GH_PACKAGES_TOKEN` secret to `~/.npmrc` before installing.
@@ -444,7 +447,6 @@ candidates are acceptable when they are needed.
 
 - The structure under an organization: parent and franchise relationships,
   brands, regions, and how they are standardized.
-- Tagged ID storage: `text` or native `uuid`.
 - Whether Better Auth's dynamic access control supports multiple roles per
   member and the own/org scope, or whether we keep role tables ourselves.
 - Payment processor.
@@ -467,7 +469,7 @@ chimcare-os/
 │   │                   #   /mcp          MCP (generated tools bridge)
 │   │                   #   /webhooks/*   Telnyx, AirCall, Formspree, payments
 │   │                   #   Runmill engine and dashboard; web app static files
-│   ├── web/            # Office app: Vite, TanStack Router, TanStack DB, shadcn/ui
+│   ├── web/            # Office app: Vite, TanStack Router, TanStack DB, UI libraries
 │   └── mobile/         # Technician app: Expo, EAS, TanStack DB with offline writes
 ├── packages/
 │   ├── contract/       # HTTP API definition: endpoints, errors, permissions
